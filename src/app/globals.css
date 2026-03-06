@@ -1,21 +1,137 @@
 @import "tailwindcss";
 
+/* NYFIO brand: navy, rose gold/copper, charcoal, white */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2B354C;
+  --primary: #2B354C;
+  --primary-foreground: #ffffff;
+  --accent: #C09589;
+  --accent-light: #D4A394;
+  --accent-dark: #B27C6C;
+  --charcoal: #3A3A3A;
+  --muted: #f5f4f3;
+  --muted-foreground: #5c6370;
+  --border: #e8e6e4;
+  --input: #e8e6e4;
+  --ring: #2B354C;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #2B354C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top-2 {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top-2 0.2s ease-out;
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-from-bottom {
+  animation: slide-in-from-bottom 0.3s ease-out;
+}
+
+/* Add to cart button click animation */
+@keyframes add-btn-bump {
+  0%, 100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.9);
+  }
+  75% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-add-btn-bump {
+  animation: add-btn-bump 0.35s ease-out;
+}
+
+/* Cart count badge bump when count increases */
+@keyframes cart-count-bump {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+.animate-cart-count-bump {
+  animation: cart-count-bump 0.35s ease-out;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1a1d24;
+    --foreground: #e8e9ec;
+    --primary: #C09589;
+    --primary-foreground: #1a1d24;
+    --muted: #252830;
+    --muted-foreground: #9ca3af;
+    --border: #374151;
+    --card: #252830;
+    --card-foreground: #e8e9ec;
   }
 }
 
@@ -23,4 +139,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Horizontal scroll section - subtle scrollbar */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
 }
